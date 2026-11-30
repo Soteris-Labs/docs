@@ -13,11 +13,13 @@ Every row carries a status:
 - **Contract preview.** The state names are part of the published contract vocabulary, but the transition is not yet wired as a live path. Model it; do not depend on observing it yet.
 - **Live as an outcome record.** The value is code-backed, recorded as an outcome record adjacent to the lifecycle rather than as a lifecycle state.
 
+The actor / input source names who provides input, requests the transition, or approves it. Only the Soteris backend commits state changes.
+
 ## Loop-backs
 
 A loop-back returns an engagement to an earlier point without ending it. It is the normal exception case, not a failure.
 
-| From | To | Trigger | Authority | Status |
+| From | To | Trigger | Actor / input source | Status |
 | --- | --- | --- | --- | --- |
 | `document_gate_open` | `document_gate_blocked` | Inputs evaluated as insufficient | Soteris backend | `Contract preview` |
 | `document_gate_blocked` | `document_gate_open` | Additional inputs requested and received | Client / partner input | `Contract preview` |
@@ -70,5 +72,5 @@ There is no `terminated` or `withdrawn` lifecycle state today. Do not model mid-
 `archived` is the only terminal lifecycle state. The outcome statuses that stop progress without a lifecycle transition are `declined`, `expired`, `voided`, `refunded`, `failed`, and `cancelled`. The complete outcome-status vocabulary is the outcome table in the [Lifecycle enum](/reference/lifecycle-enum).
 
 <Info>
-  This page names states, directions, triggers, and authorities. It does not describe the deciding criteria: what makes inputs insufficient, what a gate evaluates, or when review authority requests rework. See the [Disclosure boundary](/start/disclosure-boundary).
+  This page names states, directions, triggers, and actors or input sources. It does not describe the deciding criteria: what makes inputs insufficient, what a gate evaluates, or when review authority requests rework. See the [Disclosure boundary](/start/disclosure-boundary).
 </Info>
